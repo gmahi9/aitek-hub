@@ -1,0 +1,152 @@
+import type { ReactNode, SVGProps } from "react";
+
+type IconProps = SVGProps<SVGSVGElement>;
+
+function Glyph({ children, ...props }: IconProps & { children: ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      {children}
+    </svg>
+  );
+}
+
+const paths: Record<string, ReactNode> = {
+  sheets: (
+    <>
+      <rect x="4" y="3.5" width="16" height="17" rx="2" />
+      <path d="M4 8.5h16M4 13h16M9.5 8.5V20.5" />
+    </>
+  ),
+  clipboard: (
+    <>
+      <rect x="6" y="4.5" width="12" height="15.5" rx="2" />
+      <rect x="9" y="3" width="6" height="3" rx="1" />
+      <path d="M9 11h6M9 14.5h4" />
+    </>
+  ),
+  steps: (
+    <>
+      <path d="M4 17h4.5V12.5H13V8H20" />
+      <path d="M4 20h16" />
+    </>
+  ),
+  compass: (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <path d="m14.7 9.3-1.15 4.25-4.25 1.15 1.15-4.25 4.25-1.15z" />
+    </>
+  ),
+  resume: (
+    <>
+      <path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5z" />
+      <path d="M14 3.8V8h4.2" />
+      <circle cx="12" cy="12" r="1.7" />
+      <path d="M9 17.2c.45-1.35 1.55-2.1 3-2.1s2.55.75 3 2.1" />
+    </>
+  ),
+  interview: (
+    <>
+      <circle cx="9" cy="9" r="2.15" />
+      <circle cx="16" cy="10" r="1.65" />
+      <path d="M4.8 17.4c.55-2.05 2.05-3.25 4.2-3.25s3.65 1.2 4.2 3.25" />
+      <path d="M13.6 14.4c.7-.35 1.4-.55 2.15-.55 1.45 0 2.6.85 3.1 2.25" />
+    </>
+  ),
+  toolbox: (
+    <>
+      <path d="M8 8V6.7A1.7 1.7 0 0 1 9.7 5h4.6A1.7 1.7 0 0 1 16 6.7V8" />
+      <rect x="3.5" y="8" width="17" height="11" rx="2" />
+      <path d="M3.5 12.5h17M12 12.5v2.2" />
+    </>
+  ),
+  generic: (
+    <>
+      <circle cx="12" cy="12" r="7.25" />
+      <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+    </>
+  ),
+};
+
+export function AppIcon({ name, ...props }: IconProps & { name: string }) {
+  return <Glyph {...props}>{paths[name] ?? paths.generic}</Glyph>;
+}
+
+export function Mark(props: IconProps) {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" {...props}>
+      <rect width="32" height="32" rx="8" fill="#eef6fc" />
+      <rect
+        x="0.8"
+        y="0.8"
+        width="30.4"
+        height="30.4"
+        rx="7.2"
+        fill="none"
+        stroke="#c5e2f6"
+      />
+      <circle cx="16" cy="16" r="10.2" fill="none" stroke="#8ec4ea" strokeWidth="1.4" />
+      <path fill="#1b3148" d="M16 8.2 23.4 23.2h-2.9l-1.5-3.4h-6l-1.5 3.4H8.6L16 8.2zm0 6.2-1.8 4h3.6l-1.8-4z" />
+      <rect x="13.2" y="17.6" width="5.6" height="1.3" rx="0.65" fill="#8d4520" />
+    </svg>
+  );
+}
+
+export function SearchGlyph(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <circle cx="11" cy="11" r="6.25" />
+      <path d="m16 16 4 4" />
+    </Glyph>
+  );
+}
+
+export function GearGlyph(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6.1 6.1l1.6 1.6M16.3 16.3l1.6 1.6M17.9 6.1l-1.6 1.6M7.7 16.3l-1.6 1.6" />
+    </Glyph>
+  );
+}
+
+export function MenuGlyph(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M4.5 7.5h15M4.5 12h15M4.5 16.5h15" />
+    </Glyph>
+  );
+}
+
+export function CloseGlyph(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="m7 7 10 10M17 7 7 17" />
+    </Glyph>
+  );
+}
+
+export function BackGlyph(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M14.5 6.5 8 12l6.5 5.5M8.5 12H19" />
+    </Glyph>
+  );
+}
+
+export function ExternalGlyph(props: IconProps) {
+  return (
+    <Glyph {...props}>
+      <path d="M10 7H6.8A1.8 1.8 0 0 0 5 8.8v8.4A1.8 1.8 0 0 0 6.8 19h8.4a1.8 1.8 0 0 0 1.8-1.8V14" />
+      <path d="M13 5h6v6M19 5l-8 8" />
+    </Glyph>
+  );
+}

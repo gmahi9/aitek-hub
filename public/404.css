@@ -1,0 +1,46 @@
+.miss {
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.7rem;
+  width: min(36rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.miss .kicker {
+  margin: 0;
+  color: var(--copper);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.miss h1 {
+  font-family: var(--display);
+  font-size: 1.7rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.miss p:last-of-type {
+  margin: 0;
+  color: var(--muted);
+  max-width: 34rem;
+}
+
+.miss a {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.4rem;
+  min-height: 42px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  text-decoration: none;
+  font-weight: 600;
+}

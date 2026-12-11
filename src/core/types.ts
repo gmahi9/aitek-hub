@@ -3,6 +3,7 @@ export const CATEGORY_ORDER = [
   "Learning",
   "Careers",
   "Developer",
+  "Other",
 ] as const;
 
 export type Category = (typeof CATEGORY_ORDER)[number];

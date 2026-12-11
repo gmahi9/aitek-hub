@@ -69,4 +69,14 @@ export const apps: readonly HubApp[] = [
     icon: "toolbox",
     status: "coming-soon",
   },
+  {
+    name: "AI TEK Immigration Tracker",
+    slug: "immigration-tracker",
+    url: "https://immitrack.aiteksolutions.net",
+    description:
+      "Track USCIS case status, 10-year Visa Bulletin trends, processing times and your immigration journey. Guest mode and hourly alerts.",
+    category: "Other",
+    icon: "compass",
+    status: "live",
+  },
 ];

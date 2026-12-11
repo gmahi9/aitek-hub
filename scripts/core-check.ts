@@ -22,7 +22,7 @@ function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
-assert(apps.length === 7, "expected 7 tools");
+assert(apps.length === 8, "expected 8 tools");
 const slugs = apps.map((app) => app.slug);
 assert(new Set(slugs).size === slugs.length, "slugs must be unique");
 
@@ -31,7 +31,7 @@ assert(
   groups.map((group) => group.category).join(",") === CATEGORY_ORDER.join(","),
   "category order",
 );
-assert(groups.map((group) => group.apps.length).join(",") === "2,1,3,1", "group sizes");
+assert(groups.map((group) => group.apps.length).join(",") === "2,1,3,1,1", "group sizes");
 
 const clean = getAppBySlug(apps, "clean-paste");
 assert(clean?.status === "coming-soon", "Clean Paste is coming soon");

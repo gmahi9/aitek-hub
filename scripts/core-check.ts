@@ -22,7 +22,7 @@ function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
-assert(apps.length === 8, "expected 8 tools");
+assert(apps.length === 9, "expected 9 tools");
 const slugs = apps.map((app) => app.slug);
 assert(new Set(slugs).size === slugs.length, "slugs must be unique");
 
@@ -31,7 +31,25 @@ assert(
   groups.map((group) => group.category).join(",") === CATEGORY_ORDER.join(","),
   "category order",
 );
-assert(groups.map((group) => group.apps.length).join(",") === "2,1,3,1,1", "group sizes");
+assert(groups.map((group) => group.apps.length).join(",") === "2,1,3,2,1", "group sizes");
+
+const toolbox = getAppBySlug(apps, "dev-toolbox");
+assert(
+  toolbox?.status === "live" && toolbox.url === "https://aitek-dev-toolbox.pages.dev",
+  "Dev Toolbox is live",
+);
+assert(toolbox ? isOpenable(toolbox) : false, "Dev Toolbox launches");
+const evalLab = getAppBySlug(apps, "evallab");
+assert(
+  evalLab?.status === "live" && evalLab.url === "https://aitek-evallab.pages.dev",
+  "EvalLab is live",
+);
+assert(evalLab ? isOpenable(evalLab) : false, "EvalLab launches");
+assert(
+  apps.findIndex((app) => app.slug === "evallab") ===
+    apps.findIndex((app) => app.slug === "dev-toolbox") + 1,
+  "EvalLab follows Dev Toolbox",
+);
 
 const clean = getAppBySlug(apps, "clean-paste");
 assert(clean?.status === "coming-soon", "Clean Paste is coming soon");

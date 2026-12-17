@@ -10,8 +10,8 @@ type SettingsPanelProps = {
 };
 
 const themeHints: Record<ThemePreference, string> = {
-  light: "Sky paper and navy ink.",
-  dark: "A night shelf with copper highlights.",
+  light: "Frosted glass over sky, lavender, and white.",
+  dark: "Dark glass over a cool night mesh.",
   system: "Follows this device.",
 };
 

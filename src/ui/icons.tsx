@@ -95,7 +95,7 @@ export function Mark(props: IconProps) {
       />
       <circle cx="16" cy="16" r="10.2" fill="none" stroke="#8ec4ea" strokeWidth="1.4" />
       <path fill="#1b3148" d="M16 8.2 23.4 23.2h-2.9l-1.5-3.4h-6l-1.5 3.4H8.6L16 8.2zm0 6.2-1.8 4h3.6l-1.8-4z" />
-      <rect x="13.2" y="17.6" width="5.6" height="1.3" rx="0.65" fill="#8d4520" />
+      <rect x="13.2" y="17.6" width="5.6" height="1.3" rx="0.65" fill="#1a6fe0" />
     </svg>
   );
 }

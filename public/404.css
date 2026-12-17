@@ -1,17 +1,22 @@
 .miss {
-  min-height: 100vh;
   display: grid;
-  align-content: center;
+  align-content: start;
   justify-items: start;
   gap: 0.7rem;
   width: min(36rem, calc(100% - 2rem));
-  margin: 0 auto;
-  padding: 2rem 0 3rem;
+  margin: max(1.25rem, calc(50vh - 10rem)) auto 1.5rem;
+  padding: 1.5rem 1.35rem 1.6rem;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .miss .kicker {
   margin: 0;
-  color: var(--copper);
+  color: var(--accent);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -39,8 +44,10 @@
   min-height: 42px;
   padding: 0.45rem 0.95rem;
   border-radius: 999px;
-  background: var(--btn-bg);
-  color: var(--btn-ink);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(180deg, #1a68ee 0%, #123fad 100%);
+  color: #ffffff;
   text-decoration: none;
   font-weight: 600;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }

@@ -1,30 +1,37 @@
 :root {
-  --bg: #eef5fb;
-  --ink: #1c2430;
-  --muted: #3d4a5c;
-  --faint: #5e6b7c;
-  --line: rgba(28, 36, 48, 0.12);
-  --line-strong: rgba(28, 36, 48, 0.22);
-  --copper: #8d4520;
-  --copper-soft: rgba(141, 69, 32, 0.12);
-  --copper-glow: rgba(227, 148, 85, 0.45);
-  --paper: #fffcf7;
-  --paper-2: rgba(255, 252, 247, 0.92);
-  --sky: #2f7eb8;
-  --sky-soft: rgba(47, 126, 184, 0.12);
-  --wash-a: rgba(150, 196, 232, 0.75);
-  --wash-b: rgba(190, 216, 240, 0.9);
-  --wash-c: rgba(141, 69, 32, 0.1);
-  --shadow: 0 16px 40px rgba(28, 36, 48, 0.08);
-  --shadow-lift: 0 18px 34px rgba(28, 36, 48, 0.14);
-  --btn-bg: #1c2430;
-  --btn-ink: #fffaf6;
+  --bg: #eef5ff;
+  --ink: #0e1c33;
+  --muted: #243652;
+  --faint: #3e5270;
+  --line: rgba(14, 28, 51, 0.1);
+  --line-strong: rgba(14, 28, 51, 0.18);
+  --accent: #0d4fc4;
+  --accent-soft: rgba(22, 100, 232, 0.14);
+  --accent-glow: rgba(40, 120, 255, 0.38);
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --paper: var(--glass-bg);
+  --paper-2: var(--glass-bg);
+  --sky: #1463d8;
+  --sky-soft: rgba(20, 99, 216, 0.12);
+  --mesh-base: #f4f8ff;
+  --mesh-a: rgba(110, 186, 255, 1);
+  --mesh-b: rgba(186, 150, 255, 0.92);
+  --mesh-c: rgba(255, 168, 208, 0.9);
+  --mesh-d: rgba(255, 255, 255, 0.98);
+  --mesh-e: rgba(168, 216, 255, 0.8);
+  --scrim: rgba(244, 248, 255, 0.62);
+  --shadow: var(--glass-shadow);
+  --shadow-lift: 0 16px 40px rgba(16, 48, 96, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --btn-bg: #1347b8;
+  --btn-ink: #ffffff;
   --sidebar: 312px;
   --card-min: 250px;
   --card-pad: 1rem 1.05rem 0.85rem;
   --row-pad: 0.48rem 0.5rem;
   --gap: 0.85rem;
-  --radius: 18px;
+  --radius: 24px;
   --tile: 36px;
   --tile-card: 42px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -34,52 +41,60 @@
 }
 
 html[data-theme="dark"] {
-  --bg: #101820;
-  --ink: #f4f0ea;
-  --muted: #c9d4e0;
-  --faint: #9aabbd;
-  --line: rgba(238, 245, 251, 0.12);
-  --line-strong: rgba(238, 245, 251, 0.24);
-  --copper: #e39455;
-  --copper-soft: rgba(227, 148, 85, 0.16);
-  --copper-glow: rgba(227, 148, 85, 0.28);
-  --paper: #1a2633;
-  --paper-2: rgba(22, 34, 46, 0.94);
-  --sky: #8ec4ea;
-  --sky-soft: rgba(142, 196, 234, 0.14);
-  --wash-a: rgba(47, 126, 184, 0.32);
-  --wash-b: rgba(142, 196, 234, 0.1);
-  --wash-c: rgba(227, 148, 85, 0.14);
-  --shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
-  --shadow-lift: 0 18px 36px rgba(0, 0, 0, 0.42);
-  --btn-bg: #f4f0ea;
-  --btn-ink: #1c2430;
+  --bg: #07101f;
+  --ink: #f4f7ff;
+  --muted: #d5e1f4;
+  --faint: #b7c6de;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --accent: #9ec9ff;
+  --accent-soft: rgba(126, 182, 255, 0.18);
+  --accent-glow: rgba(90, 160, 255, 0.4);
+  --glass-bg: rgba(0, 0, 0, 0.4);
+  --paper: var(--glass-bg);
+  --paper-2: var(--glass-bg);
+  --sky: #9ec9ff;
+  --sky-soft: rgba(158, 201, 255, 0.16);
+  --mesh-base: #081226;
+  --mesh-a: rgba(64, 146, 255, 0.92);
+  --mesh-b: rgba(176, 112, 255, 0.78);
+  --mesh-c: rgba(255, 146, 196, 0.55);
+  --mesh-d: rgba(226, 240, 255, 0.34);
+  --mesh-e: rgba(86, 186, 240, 0.38);
+  --scrim: rgba(4, 10, 24, 0.68);
+  --shadow-lift: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --btn-bg: #1347b8;
+  --btn-ink: #ffffff;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   html[data-theme="system"],
   html:not([data-theme]) {
-    --bg: #101820;
-    --ink: #f4f0ea;
-    --muted: #c9d4e0;
-    --faint: #9aabbd;
-    --line: rgba(238, 245, 251, 0.12);
-    --line-strong: rgba(238, 245, 251, 0.24);
-    --copper: #e39455;
-    --copper-soft: rgba(227, 148, 85, 0.16);
-    --copper-glow: rgba(227, 148, 85, 0.28);
-    --paper: #1a2633;
-    --paper-2: rgba(22, 34, 46, 0.94);
-    --sky: #8ec4ea;
-    --sky-soft: rgba(142, 196, 234, 0.14);
-    --wash-a: rgba(47, 126, 184, 0.32);
-    --wash-b: rgba(142, 196, 234, 0.1);
-    --wash-c: rgba(227, 148, 85, 0.14);
-    --shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
-    --shadow-lift: 0 18px 36px rgba(0, 0, 0, 0.42);
-    --btn-bg: #f4f0ea;
-    --btn-ink: #1c2430;
+    --bg: #07101f;
+    --ink: #f4f7ff;
+    --muted: #d5e1f4;
+    --faint: #b7c6de;
+    --line: rgba(255, 255, 255, 0.14);
+    --line-strong: rgba(255, 255, 255, 0.28);
+    --accent: #9ec9ff;
+    --accent-soft: rgba(126, 182, 255, 0.18);
+    --accent-glow: rgba(90, 160, 255, 0.4);
+    --glass-bg: rgba(0, 0, 0, 0.4);
+    --paper: var(--glass-bg);
+    --paper-2: var(--glass-bg);
+    --sky: #9ec9ff;
+    --sky-soft: rgba(158, 201, 255, 0.16);
+    --mesh-base: #081226;
+    --mesh-a: rgba(64, 146, 255, 0.92);
+    --mesh-b: rgba(176, 112, 255, 0.78);
+    --mesh-c: rgba(255, 146, 196, 0.55);
+    --mesh-d: rgba(226, 240, 255, 0.34);
+    --mesh-e: rgba(86, 186, 240, 0.38);
+    --scrim: rgba(4, 10, 24, 0.68);
+    --shadow-lift: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    --btn-bg: #1347b8;
+    --btn-ink: #ffffff;
     color-scheme: dark;
   }
 }
@@ -110,7 +125,7 @@ body {
 }
 
 html {
-  background: var(--bg);
+  background: var(--mesh-base);
 }
 
 html[data-scroll-lock="true"] {
@@ -118,17 +133,31 @@ html[data-scroll-lock="true"] {
 }
 
 body {
+  position: relative;
+  z-index: 0;
   margin: 0;
   font-family: var(--sans);
   font-size: 1rem;
   line-height: 1.5;
   color: var(--ink);
-  background:
-    radial-gradient(ellipse 46% 38% at 100% -10%, var(--wash-a), transparent 62%),
-    radial-gradient(ellipse 34% 30% at -8% 108%, var(--wash-b), transparent 64%),
-    radial-gradient(ellipse 22% 18% at 72% 100%, var(--wash-c), transparent 70%),
-    var(--bg);
+  background: transparent;
   text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -14vmax;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 36% at 8% 0%, var(--mesh-a), transparent 70%),
+    radial-gradient(ellipse 38% 34% at 96% 4%, var(--mesh-b), transparent 68%),
+    radial-gradient(ellipse 40% 36% at 82% 100%, var(--mesh-c), transparent 70%),
+    radial-gradient(ellipse 36% 32% at 4% 100%, var(--mesh-d), transparent 68%),
+    radial-gradient(ellipse 30% 28% at 48% 46%, var(--mesh-e), transparent 72%),
+    var(--mesh-base);
+  filter: blur(28px);
 }
 
 p,
@@ -152,10 +181,10 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--copper);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--copper) 28%, transparent);
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
 }

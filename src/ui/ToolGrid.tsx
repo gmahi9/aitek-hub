@@ -12,6 +12,11 @@ type ToolGridProps = {
 export function ToolGrid({ groups, query, total, onOpen, onClear }: ToolGridProps) {
   const shown = groups.reduce((count, group) => count + group.apps.length, 0);
   const trimmed = query.trim();
+  const liveCount = groups.reduce(
+    (count, group) => count + group.apps.filter((app) => app.status === "live").length,
+    0,
+  );
+  const soonCount = shown - liveCount;
 
   return (
     <div className="home">
@@ -24,6 +29,24 @@ export function ToolGrid({ groups, query, total, onOpen, onClear }: ToolGridProp
             : "Office, learning, careers, and builder utilities from AI TEK SOLUTIONS."}
         </p>
       </header>
+
+      <section className="stat-row" aria-label="Library summary">
+        <article className="stat stat-accent">
+          <p className="stat-kicker">Live</p>
+          <p className="stat-value">{liveCount}</p>
+          <p className="stat-note">Ready to open</p>
+        </article>
+        <article className="stat stat-contrast">
+          <p className="stat-kicker">Coming soon</p>
+          <p className="stat-value">{soonCount}</p>
+          <p className="stat-note">On the shelf</p>
+        </article>
+        <article className="stat stat-plain">
+          <p className="stat-kicker">Categories</p>
+          <p className="stat-value">{groups.length}</p>
+          <p className="stat-note">{trimmed ? "In this search" : "In the library"}</p>
+        </article>
+      </section>
 
       {shown === 0 ? (
         <div className="empty">

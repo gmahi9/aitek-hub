@@ -63,11 +63,20 @@ export const apps: readonly HubApp[] = [
   {
     name: "Dev Toolbox",
     slug: "dev-toolbox",
-    url: "",
+    url: "https://aitek-dev-toolbox.pages.dev",
     description: "Small utilities for builders.",
     category: "Developer",
     icon: "toolbox",
-    status: "coming-soon",
+    status: "live",
+  },
+  {
+    name: "EvalLab",
+    slug: "evallab",
+    url: "https://aitek-evallab.pages.dev",
+    description: "Compare LLM models and prompts on quality, latency, and cost.",
+    category: "Developer",
+    icon: "toolbox",
+    status: "live",
   },
   {
     name: "AI TEK Immigration Tracker",

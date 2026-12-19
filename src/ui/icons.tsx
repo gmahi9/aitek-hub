@@ -121,6 +121,54 @@ const paths: Record<string, ReactNode> = {
       <path d="M14.2 4.6V9h4.2M9.5 12.5h5M9.5 15.5h5" />
     </>
   ),
+  image: (
+    <>
+      <rect x="4" y="5.5" width="16" height="13" rx="2" />
+      <circle cx="9" cy="10" r="1.4" />
+      <path d="m7.5 16 3.2-3.4 2.3 2.3 2.2-2.6 3.3 3.7" />
+    </>
+  ),
+  mic: (
+    <>
+      <rect x="9" y="4" width="6" height="10" rx="3" />
+      <path d="M7 12.2a5 5 0 0 0 10 0M12 17.2V20" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="6.25" />
+      <path d="m16 16 4 4" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="4" y="5.5" width="16" height="14" rx="2" />
+      <path d="M8 4v3.2M16 4v3.2M4 10h16" />
+    </>
+  ),
+  chat: (
+    <>
+      <path d="M5 6.5h14v9.2H9.2L5 19z" />
+    </>
+  ),
+  video: (
+    <>
+      <rect x="3.5" y="7" width="12" height="10" rx="2" />
+      <path d="m15.5 10.2 5-2.4v8.4l-5-2.4z" />
+    </>
+  ),
+  code: (
+    <>
+      <path d="M8 8.5 4.5 12 8 15.5M16 8.5 19.5 12 16 15.5" />
+      <path d="m13.2 7-2.4 10" />
+    </>
+  ),
+  learn: (
+    <>
+      <path d="M4.5 8.2 12 5l7.5 3.2L12 11.4z" />
+      <path d="M7.2 10.2v4.3c0 1.3 2.1 2.4 4.8 2.4s4.8-1.1 4.8-2.4v-4.3" />
+    </>
+  ),
 };
 
 export function AppIcon({ name, ...props }: IconProps & { name: string }) {

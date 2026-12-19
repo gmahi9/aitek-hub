@@ -9,15 +9,18 @@ export type {
   HubSettings,
   KeyValueStore,
   MotionPreference,
+  ResourceShelf,
+  ResourceShelfGroup,
   ThemePreference,
 } from "./types";
 
-export { CATEGORY_ORDER } from "./types";
+export { CATEGORY_ORDER, RESOURCE_SHELF_ORDER } from "./types";
 export {
   appHost,
   catalogKind,
   getAppBySlug,
   groupByCategory,
+  groupResourcesByShelf,
   isEmbeddable,
   isOpenable,
   isResource,

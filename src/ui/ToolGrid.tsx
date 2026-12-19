@@ -1,4 +1,11 @@
-import { appHost, isOpenable, isResource, type CategoryGroup, type HubApp } from "../core";
+import {
+  appHost,
+  groupResourcesByShelf,
+  isOpenable,
+  isResource,
+  type CategoryGroup,
+  type HubApp,
+} from "../core";
 import { AppIcon, ExternalGlyph } from "./icons";
 
 type ToolGridProps = {
@@ -67,17 +74,46 @@ export function ToolGrid({ groups, query, total, onOpen, onClear }: ToolGridProp
               <span>{group.apps.length}</span>
             </div>
             {group.category === "Resources" ? (
-              <p className="section-note">External sites open in a new tab.</p>
-            ) : null}
-            <div className="grid">
-              {group.apps.map((app) => (
-                <ToolCard key={app.slug} app={app} onOpen={onOpen} />
-              ))}
-            </div>
+              <ResourceShelves apps={group.apps} onOpen={onOpen} />
+            ) : (
+              <div className="grid">
+                {group.apps.map((app) => (
+                  <ToolCard key={app.slug} app={app} onOpen={onOpen} />
+                ))}
+              </div>
+            )}
           </section>
         ))
       )}
     </div>
+  );
+}
+
+function ResourceShelves({
+  apps,
+  onOpen,
+}: {
+  apps: HubApp[];
+  onOpen: (app: HubApp) => void;
+}) {
+  const shelves = groupResourcesByShelf(apps);
+  return (
+    <>
+      <p className="section-note">External sites open in a new tab.</p>
+      {shelves.map((shelf) => (
+        <div key={shelf.shelf} className="shelf">
+          <div className="shelf-head">
+            <h3>{shelf.shelf}</h3>
+            <span>{shelf.apps.length}</span>
+          </div>
+          <div className="grid">
+            {shelf.apps.map((app) => (
+              <ToolCard key={app.slug} app={app} onOpen={onOpen} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </>
   );
 }
 
@@ -88,7 +124,7 @@ function ToolCard({ app, onOpen }: { app: HubApp; onOpen: (app: HubApp) => void 
   const body = (
     <>
       <span className="card-kicker">
-        <span className="eyebrow">{app.category}</span>
+        <span className="eyebrow">{app.shelf ?? app.category}</span>
         {app.status === "coming-soon" ? <span className="pill">Coming soon</span> : null}
         {resource ? <span className="pill pill-quiet">External</span> : null}
       </span>

@@ -46,7 +46,7 @@ Append one object in [`src/data/apps.ts`](src/data/apps.ts):
 
 Categories are `Productivity`, `Learning`, `Careers`, `Developer`, `Other`, and `Resources`. `status: "coming-soon"` keeps the tool on the shelf and hides launch actions. `icon` is a key from `src/ui/icons.tsx`; an unknown key uses a generic mark.
 
-`kind: "resource"` marks an external developer resource. Those entries stay in the same catalog so search and grouping still find them, and they open with `target="_blank"` and `rel="noopener noreferrer"` instead of the embedded iframe.
+`kind: "resource"` marks an external developer resource. Those entries stay in the same catalog so search and grouping still find them, and they open with `target="_blank"` and `rel="noopener noreferrer"` instead of the embedded iframe. Resource `shelf` values are `Developer & API Lists`, `Open-Source Alternatives`, and `Free Learning`.
 
 Embedded frames are allowed for `https://*.pages.dev` and `https://*.aiteksolutions.net` by the Content-Security-Policy in `public/_headers`. Add any other origin to `frame-src` before embedding it. External resources are not framed, so GitHub and similar hosts do not need a `frame-src` entry.
 

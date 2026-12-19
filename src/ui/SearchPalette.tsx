@@ -117,7 +117,7 @@ export function SearchPalette({
                       ) : null}
                     </span>
                     <span className="nav-desc">
-                      {app.category} · {app.description}
+                      {app.shelf ? `${app.category} · ${app.shelf}` : app.category} · {app.description}
                     </span>
                   </span>
                 </>

@@ -13,6 +13,14 @@ export type AppStatus = "live" | "coming-soon";
 
 export type CatalogKind = "app" | "resource";
 
+export const RESOURCE_SHELF_ORDER = [
+  "Developer & API Lists",
+  "Open-Source Alternatives",
+  "Free Learning",
+] as const;
+
+export type ResourceShelf = (typeof RESOURCE_SHELF_ORDER)[number];
+
 export interface HubApp {
   name: string;
   slug: string;
@@ -22,10 +30,16 @@ export interface HubApp {
   icon: string;
   status: AppStatus;
   kind?: CatalogKind;
+  shelf?: ResourceShelf;
 }
 
 export interface CategoryGroup {
   category: Category;
+  apps: HubApp[];
+}
+
+export interface ResourceShelfGroup {
+  shelf: ResourceShelf;
   apps: HubApp[];
 }
 

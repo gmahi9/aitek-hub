@@ -457,6 +457,42 @@ h2 {
   font-size: 0.84rem;
 }
 
+.shelf + .shelf {
+  margin-top: 1.15rem;
+}
+
+.shelf-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.shelf-head h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.shelf-head span,
+.nav-sublabel {
+  color: var(--faint);
+  font-size: 0.78rem;
+}
+
+.nav-shelf + .nav-shelf {
+  margin-top: 0.55rem;
+}
+
+.nav-sublabel {
+  margin: 0 0 0.2rem;
+  padding-left: 0.45rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));

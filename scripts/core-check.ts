@@ -6,6 +6,7 @@ import {
   filterApps,
   getAppBySlug,
   groupByCategory,
+  groupResourcesByShelf,
   hashForApp,
   isEmbeddable,
   isOpenable,
@@ -18,6 +19,7 @@ import {
   resolveTheme,
   saveSettings,
   opensInNewTab,
+  RESOURCE_SHELF_ORDER,
   type KeyValueStore,
 } from "../src/core";
 
@@ -28,8 +30,8 @@ function assert(condition: unknown, message: string): asserts condition {
 const hubApps = apps.filter((app) => !isResource(app));
 const resources = apps.filter((app) => isResource(app));
 assert(hubApps.length === 9, "expected 9 tools");
-assert(resources.length === 10, "expected 10 resources");
-assert(apps.length === 19, "expected 9 tools and 10 resources");
+assert(resources.length === 27, "expected 27 resources");
+assert(apps.length === 36, "expected 9 tools and 27 resources");
 const slugs = apps.map((app) => app.slug);
 assert(new Set(slugs).size === slugs.length, "slugs must be unique");
 
@@ -38,7 +40,17 @@ assert(
   groups.map((group) => group.category).join(",") === CATEGORY_ORDER.join(","),
   "category order",
 );
-assert(groups.map((group) => group.apps.length).join(",") === "2,1,3,2,1,10", "group sizes");
+assert(groups.map((group) => group.apps.length).join(",") === "2,1,3,2,1,27", "group sizes");
+const shelves = groupResourcesByShelf(resources);
+assert(
+  shelves.map((group) => group.shelf).join(",") === RESOURCE_SHELF_ORDER.join(","),
+  "resource shelf order",
+);
+assert(shelves.map((group) => group.apps.length).join(",") === "10,9,8", "resource shelf sizes");
+assert(
+  resources.every((resource) => Boolean(resource.shelf)),
+  "every resource has a shelf",
+);
 
 const toolbox = getAppBySlug(apps, "dev-toolbox");
 assert(
@@ -78,6 +90,23 @@ const requiredResources = [
   ["system-design-primer", "https://github.com/donnemartin/system-design-primer"],
   ["devdocs", "https://devdocs.io"],
   ["mdn-web-docs", "https://developer.mozilla.org"],
+  ["open-higgsfield", "https://github.com/wide-trace/open-higgsfield"],
+  ["voice-studio", "https://github.com/debpalash/VoiceStudio"],
+  ["openseo", "https://github.com/TahaHachana/OpenSEO"],
+  ["appflowy", "https://github.com/AppFlowy-IO/AppFlowy"],
+  ["openwhisper", "https://github.com/Knuckles92/OpenWhisper"],
+  ["openproject", "https://github.com/opf/openproject"],
+  ["cal-com", "https://github.com/calcom/cal.com"],
+  ["chatwoot", "https://github.com/chatwoot/chatwoot"],
+  ["cap", "https://github.com/CapSoftware/Cap"],
+  ["codextron", "https://codextron.dev"],
+  ["cs50-python", "https://cs50.harvard.edu/python/"],
+  ["the-odin-project", "https://www.theodinproject.com/"],
+  ["freecodecamp", "https://www.freecodecamp.org/"],
+  ["exercism", "https://exercism.org/"],
+  ["javascript-info", "https://javascript.info/"],
+  ["frontend-mentor", "https://www.frontendmentor.io/"],
+  ["python-tutor", "https://pythontutor.com/"],
 ] as const;
 
 for (const [slug, url] of requiredResources) {
@@ -113,12 +142,24 @@ assert(
   filterApps(apps, "careers").every((app) => app.category === "Careers"),
   "category search",
 );
-assert(filterApps(apps, "resources").length === 10, "resources category search");
+assert(filterApps(apps, "resources").length === 27, "resources category search");
 assert(rankApps(apps, "roadmap")[0]?.slug === "developer-roadmap", "roadmap rank");
 assert(rankApps(apps, "mdn")[0]?.slug === "mdn-web-docs", "mdn rank");
 assert(filterApps(apps, "mega")[0]?.slug === "api-mega-list", "api mega list filter");
 assert(filterApps(apps, "selfhosted")[0]?.slug === "awesome-selfhosted", "selfhosted filter");
-assert(filterApps(apps, "resource").length === 10, "resource kind search count");
+assert(rankApps(apps, "appflowy")[0]?.slug === "appflowy", "appflowy rank");
+assert(rankApps(apps, "chatwoot")[0]?.slug === "chatwoot", "chatwoot rank");
+assert(rankApps(apps, "codextron")[0]?.slug === "codextron", "codextron rank");
+assert(rankApps(apps, "cs50")[0]?.slug === "cs50-python", "cs50 rank");
+assert(rankApps(apps, "odin")[0]?.slug === "the-odin-project", "odin rank");
+assert(rankApps(apps, "exercism")[0]?.slug === "exercism", "exercism rank");
+assert(filterApps(apps, "alternatives").length === 9, "alternatives shelf search");
+assert(
+  filterApps(apps, "alternatives").every((app) => app.shelf === "Open-Source Alternatives"),
+  "alternatives stay on that shelf",
+);
+assert(filterApps(apps, "free learning").length === 8, "free learning shelf search");
+assert(filterApps(apps, "resource").length === 27, "resource kind search count");
 assert(
   filterApps(apps, "resource").every((app) => isResource(app)),
   "resource kind search",

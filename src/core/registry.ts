@@ -1,9 +1,24 @@
-import { CATEGORY_ORDER, type CategoryGroup, type HubApp } from "./types";
+import {
+  CATEGORY_ORDER,
+  RESOURCE_SHELF_ORDER,
+  type CategoryGroup,
+  type HubApp,
+  type ResourceShelfGroup,
+} from "./types";
 
 export function groupByCategory(list: readonly HubApp[]): CategoryGroup[] {
   return CATEGORY_ORDER.map((category) => ({
     category,
     apps: list.filter((app) => app.category === category),
+  })).filter((group) => group.apps.length > 0);
+}
+
+export function groupResourcesByShelf(
+  list: readonly HubApp[],
+): ResourceShelfGroup[] {
+  return RESOURCE_SHELF_ORDER.map((shelf) => ({
+    shelf,
+    apps: list.filter((app) => app.shelf === shelf),
   })).filter((group) => group.apps.length > 0);
 }
 

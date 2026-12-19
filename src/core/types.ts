@@ -4,11 +4,22 @@ export const CATEGORY_ORDER = [
   "Careers",
   "Developer",
   "Other",
+  "Resources",
 ] as const;
 
 export type Category = (typeof CATEGORY_ORDER)[number];
 
 export type AppStatus = "live" | "coming-soon";
+
+export type CatalogKind = "app" | "resource";
+
+export const RESOURCE_SHELF_ORDER = [
+  "Developer & API Lists",
+  "Open-Source Alternatives",
+  "Free Learning",
+] as const;
+
+export type ResourceShelf = (typeof RESOURCE_SHELF_ORDER)[number];
 
 export interface HubApp {
   name: string;
@@ -18,10 +29,17 @@ export interface HubApp {
   category: Category;
   icon: string;
   status: AppStatus;
+  kind?: CatalogKind;
+  shelf?: ResourceShelf;
 }
 
 export interface CategoryGroup {
   category: Category;
+  apps: HubApp[];
+}
+
+export interface ResourceShelfGroup {
+  shelf: ResourceShelf;
   apps: HubApp[];
 }
 

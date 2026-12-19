@@ -11,6 +11,8 @@ function fieldScore(app: HubApp, part: string): number {
   if (name.includes(part)) return 50;
   if (app.slug.toLowerCase().includes(part)) return 40;
   if (app.category.toLowerCase().includes(part)) return 30;
+  if (app.shelf?.toLowerCase().includes(part)) return 28;
+  if ((app.kind ?? "app").toLowerCase().includes(part)) return 25;
   if (app.description.toLowerCase().includes(part)) return 20;
   if (app.url.toLowerCase().includes(part)) return 10;
   if (app.status.toLowerCase().includes(part)) return 5;

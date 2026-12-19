@@ -44,9 +44,11 @@ Append one object in [`src/data/apps.ts`](src/data/apps.ts):
 }
 ```
 
-Categories are `Productivity`, `Learning`, `Careers`, and `Developer`. `status: "coming-soon"` keeps the tool on the shelf and hides launch actions. `icon` is a key from `src/ui/icons.tsx`; an unknown key uses a generic mark.
+Categories are `Productivity`, `Learning`, `Careers`, `Developer`, `Other`, and `Resources`. `status: "coming-soon"` keeps the tool on the shelf and hides launch actions. `icon` is a key from `src/ui/icons.tsx`; an unknown key uses a generic mark.
 
-Embedded frames are allowed for `https://*.pages.dev` and `https://*.aiteksolutions.net` by the Content-Security-Policy in `public/_headers`. Add any other origin to `frame-src` before embedding it.
+`kind: "resource"` marks an external developer resource. Those entries stay in the same catalog so search and grouping still find them, and they open with `target="_blank"` and `rel="noopener noreferrer"` instead of the embedded iframe. Resource `shelf` values are `Developer & API Lists`, `Open-Source Alternatives`, and `Free Learning`.
+
+Embedded frames are allowed for `https://*.pages.dev` and `https://*.aiteksolutions.net` by the Content-Security-Policy in `public/_headers`. Add any other origin to `frame-src` before embedding it. External resources are not framed, so GitHub and similar hosts do not need a `frame-src` entry.
 
 ## Shared core
 
@@ -54,7 +56,7 @@ Embedded frames are allowed for `https://*.pages.dev` and `https://*.aiteksoluti
 
 ## Layout
 
-- `src/data/apps.ts` — the catalog
+- `src/data/apps.ts` — the catalog of AI TEK apps and curated resources
 - `src/core` — registry, search, settings, routes
 - `src/ui` — sidebar, grid, search, settings, embed view
 - `public/` — favicon, social image, 404 page, early theme script, Pages headers

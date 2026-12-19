@@ -1,5 +1,6 @@
 export type {
   AppStatus,
+  CatalogKind,
   Category,
   CategoryGroup,
   Density,
@@ -8,11 +9,23 @@ export type {
   HubSettings,
   KeyValueStore,
   MotionPreference,
+  ResourceShelf,
+  ResourceShelfGroup,
   ThemePreference,
 } from "./types";
 
-export { CATEGORY_ORDER } from "./types";
-export { appHost, getAppBySlug, groupByCategory, isOpenable } from "./registry";
+export { CATEGORY_ORDER, RESOURCE_SHELF_ORDER } from "./types";
+export {
+  appHost,
+  catalogKind,
+  getAppBySlug,
+  groupByCategory,
+  groupResourcesByShelf,
+  isEmbeddable,
+  isOpenable,
+  isResource,
+  opensInNewTab,
+} from "./registry";
 export { filterApps, matchesQuery, rankApps } from "./search";
 export {
   SETTINGS_KEY,

@@ -6,6 +6,7 @@ import {
   hashForApp,
   hashForHome,
   isOpenable,
+  isResource,
   parseHash,
   rankApps,
   filterApps,
@@ -93,24 +94,29 @@ export function App() {
     }
   }, []);
 
-  const openApp = useCallback((app: HubApp) => {
-    setDrawerOpen(false);
-    setPaletteOpen(false);
-    const next = hashForApp(app.slug);
-    if (window.location.hash === next) setRoute({ name: "app", slug: app.slug });
-    else window.location.hash = next;
-  }, []);
-
   const openExternal = useCallback((app: HubApp) => {
     if (!isOpenable(app)) return;
     window.open(app.url, "_blank", "noopener,noreferrer");
     setPaletteOpen(false);
+    setDrawerOpen(false);
   }, []);
+
+  const openApp = useCallback((app: HubApp) => {
+    setDrawerOpen(false);
+    setPaletteOpen(false);
+    if (isResource(app)) {
+      openExternal(app);
+      return;
+    }
+    const next = hashForApp(app.slug);
+    if (window.location.hash === next) setRoute({ name: "app", slug: app.slug });
+    else window.location.hash = next;
+  }, [openExternal]);
 
   return (
     <div className="shell">
       <a className="skip" href="#content">
-        Skip to tools
+        Skip to tools and resources
       </a>
       <div
         className="backdrop"
@@ -154,14 +160,14 @@ export function App() {
               <button
                 type="button"
                 className="search-launch-main"
-                aria-label={query ? `Search tools, current filter ${query}` : "Search tools"}
+                aria-label={query ? `Search tools and resources, current filter ${query}` : "Search tools and resources"}
                 onClick={() => {
                   setSettingsOpen(false);
                   setPaletteOpen(true);
                 }}
               >
                 <SearchGlyph />
-                <span data-empty={query ? "false" : "true"}>{query || "Search tools"}</span>
+                <span data-empty={query ? "false" : "true"}>{query || "Search tools and resources"}</span>
                 {query ? null : <kbd>{modLabel === "⌘" ? "⌘K" : "Ctrl K"}</kbd>}
               </button>
               {query ? (

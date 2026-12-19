@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
-import { appHost, isOpenable, type HubApp } from "../core";
+import { appHost, isEmbeddable, isOpenable, isResource, type HubApp } from "../core";
 import { BackGlyph, ExternalGlyph } from "./icons";
 
 export function EmbedView({ app, onBack }: { app: HubApp | undefined; onBack: () => void }) {
   const [phase, setPhase] = useState<"loading" | "ready" | "slow">("loading");
+  const embeddable = Boolean(app && isEmbeddable(app));
 
   useEffect(() => {
     setPhase("loading");
-    if (!app || !isOpenable(app)) return;
+    if (!embeddable) return;
     const timer = window.setTimeout(() => {
       setPhase((current) => (current === "loading" ? "slow" : current));
     }, 4500);
     return () => window.clearTimeout(timer);
-  }, [app]);
+  }, [app, embeddable]);
 
   if (!app) {
     return (
@@ -27,6 +28,7 @@ export function EmbedView({ app, onBack }: { app: HubApp | undefined; onBack: ()
   }
 
   const openable = isOpenable(app);
+  const resource = isResource(app);
   const host = appHost(app.url);
 
   return (
@@ -39,12 +41,13 @@ export function EmbedView({ app, onBack }: { app: HubApp | undefined; onBack: ()
         <p className="eyebrow">
           {app.category}
           {app.status === "coming-soon" ? " · Coming soon" : ""}
+          {resource ? " · External" : ""}
         </p>
         <div className="embed-title-row">
           <h1>{app.name}</h1>
           {openable ? (
             <a className="btn-primary" href={app.url} target="_blank" rel="noopener noreferrer">
-              Open full
+              {resource ? "Open" : "Open full"}
               <ExternalGlyph />
             </a>
           ) : (
@@ -55,7 +58,7 @@ export function EmbedView({ app, onBack }: { app: HubApp | undefined; onBack: ()
         {host ? <p className="host-line">{host}</p> : null}
       </header>
 
-      {openable ? (
+      {embeddable ? (
         <div className="frame" data-phase={phase}>
           {phase !== "ready" ? (
             <div className="frame-veil">
@@ -70,6 +73,17 @@ export function EmbedView({ app, onBack }: { app: HubApp | undefined; onBack: ()
             referrerPolicy="strict-origin-when-cross-origin"
             onLoad={() => setPhase("ready")}
           />
+        </div>
+      ) : resource && openable ? (
+        <div className="soon-panel">
+          <h2>Opens in a new tab</h2>
+          <p>
+            {app.name} is an external developer resource. Use Open to visit {host} in a new tab.
+          </p>
+          <a className="btn-primary" href={app.url} target="_blank" rel="noopener noreferrer">
+            Open {app.name}
+            <ExternalGlyph />
+          </a>
         </div>
       ) : (
         <div className="soon-panel">

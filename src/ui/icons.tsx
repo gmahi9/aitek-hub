@@ -74,6 +74,53 @@ const paths: Record<string, ReactNode> = {
       <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
     </>
   ),
+  roadmap: (
+    <>
+      <path d="M5 19V8.5L12 5l7 3.5V19" />
+      <path d="M5 8.5 12 12l7-3.5M12 12v7" />
+    </>
+  ),
+  api: (
+    <>
+      <path d="M8 8.5 4.5 12 8 15.5M16 8.5 19.5 12 16 15.5" />
+      <path d="m13.2 7-2.4 10" />
+    </>
+  ),
+  gift: (
+    <>
+      <rect x="4" y="10" width="16" height="9.5" rx="1.6" />
+      <path d="M4 13.5h16M12 10v9.5" />
+      <path d="M12 10c-2.4 0-4-1.2-4-2.6S9.4 5 12 7.2C14.6 5 16 6 16 7.4S14.4 10 12 10z" />
+    </>
+  ),
+  star: (
+    <>
+      <path d="m12 4.2 2.1 4.4 4.8.6-3.5 3.3.9 4.8L12 15.2 7.7 17.3l.9-4.8-3.5-3.3 4.8-.6z" />
+    </>
+  ),
+  home: (
+    <>
+      <path d="M4.5 11.2 12 5l7.5 6.2" />
+      <path d="M7 10.8V19h10v-8.2" />
+    </>
+  ),
+  build: (
+    <>
+      <path d="M14.2 6.2a3.4 3.4 0 0 0-4.7 4.7L5 15.4 8.6 19l4.5-4.5a3.4 3.4 0 0 0 4.7-4.7l-2.2 2.2-2.4-2.4z" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="m12 4.5 8 4-8 4-8-4z" />
+      <path d="m4 12.2 8 4 8-4M4 15.8l8 4 8-4" />
+    </>
+  ),
+  docs: (
+    <>
+      <path d="M7 4.5h7.2L18.5 9v10.5H7z" />
+      <path d="M14.2 4.6V9h4.2M9.5 12.5h5M9.5 15.5h5" />
+    </>
+  ),
 };
 
 export function AppIcon({ name, ...props }: IconProps & { name: string }) {

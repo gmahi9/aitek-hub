@@ -1,5 +1,5 @@
 import { useEffect, useState, type KeyboardEvent } from "react";
-import { isOpenable, type HubApp } from "../core";
+import { isOpenable, isResource, type HubApp } from "../core";
 import { AppIcon, CloseGlyph, ExternalGlyph, SearchGlyph } from "./icons";
 import { useFocusTrap } from "./useFocusTrap";
 
@@ -57,7 +57,7 @@ export function SearchPalette({
     } else if (event.key === "Enter" && selected >= 0) {
       event.preventDefault();
       const app = results[selected];
-      if (event.metaKey || event.ctrlKey) onOpenExternal(app);
+      if (isResource(app) || event.metaKey || event.ctrlKey) onOpenExternal(app);
       else onOpen(app);
     }
   }
@@ -69,7 +69,7 @@ export function SearchPalette({
         className="palette"
         role="dialog"
         aria-modal="true"
-        aria-label="Search tools"
+        aria-label="Search tools and resources"
         onMouseDown={(event) => event.stopPropagation()}
       >
         <div className="palette-search">
@@ -83,7 +83,7 @@ export function SearchPalette({
             aria-activedescendant={
               selected >= 0 ? `palette-opt-${results[selected].slug}` : undefined
             }
-            placeholder="Search tools"
+            placeholder="Search tools and resources"
             value={query}
             onChange={(event) => onQuery(event.target.value)}
             onKeyDown={onInputKey}
@@ -95,21 +95,14 @@ export function SearchPalette({
             <CloseGlyph />
           </button>
         </div>
-        <ul className="palette-list" id="palette-list" role="listbox" aria-label="Matching tools">
+        <ul className="palette-list" id="palette-list" role="listbox" aria-label="Matching tools and resources">
           {results.length === 0 ? (
             <li className="palette-empty">No tools match “{query.trim()}”.</li>
           ) : (
-            results.map((app, index) => (
-              <li key={app.slug} className="palette-row" role="presentation" data-active={index === selected ? "true" : "false"}>
-                <button
-                  type="button"
-                  className="palette-hit"
-                  id={`palette-opt-${app.slug}`}
-                  role="option"
-                  aria-selected={index === selected}
-                  onMouseEnter={() => setActive(index)}
-                  onClick={() => onOpen(app)}
-                >
+            results.map((app, index) => {
+              const resource = isResource(app);
+              const hit = (
+                <>
                   <span className="icon-tile" data-status={app.status}>
                     <AppIcon name={app.icon} />
                   </span>
@@ -117,30 +110,66 @@ export function SearchPalette({
                     <span className="nav-name-row">
                       <span className="nav-name">{app.name}</span>
                       {app.status === "coming-soon" ? <span className="pill">Soon</span> : null}
+                      {resource ? (
+                        <span className="ext-mark" aria-hidden="true">
+                          <ExternalGlyph />
+                        </span>
+                      ) : null}
                     </span>
                     <span className="nav-desc">
                       {app.category} · {app.description}
                     </span>
                   </span>
-                </button>
-                {isOpenable(app) ? (
-                  <a
-                    className="icon-btn"
-                    href={app.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${app.name} in a new tab`}
-                    onClick={onClose}
-                  >
-                    <ExternalGlyph />
-                  </a>
-                ) : null}
-              </li>
-            ))
+                </>
+              );
+              return (
+                <li key={app.slug} className="palette-row" role="presentation" data-active={index === selected ? "true" : "false"}>
+                  {resource && isOpenable(app) ? (
+                    <a
+                      className="palette-hit"
+                      id={`palette-opt-${app.slug}`}
+                      role="option"
+                      aria-selected={index === selected}
+                      href={app.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => setActive(index)}
+                      onClick={onClose}
+                    >
+                      {hit}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      className="palette-hit"
+                      id={`palette-opt-${app.slug}`}
+                      role="option"
+                      aria-selected={index === selected}
+                      onMouseEnter={() => setActive(index)}
+                      onClick={() => onOpen(app)}
+                    >
+                      {hit}
+                    </button>
+                  )}
+                  {isOpenable(app) ? (
+                    <a
+                      className="icon-btn"
+                      href={app.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${app.name} in a new tab`}
+                      onClick={onClose}
+                    >
+                      <ExternalGlyph />
+                    </a>
+                  ) : null}
+                </li>
+              );
+            })
           )}
         </ul>
         <p className="palette-hint">
-          <kbd>Enter</kbd> open here
+          <kbd>Enter</kbd> open
           <kbd>{modLabel}</kbd>
           <kbd>Enter</kbd> new tab
           <kbd>Esc</kbd> close

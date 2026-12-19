@@ -125,6 +125,8 @@
   width: 100%;
   text-align: left;
   border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
 }
 
 .nav-item,
@@ -449,6 +451,12 @@ h2 {
   font-size: 0.82rem;
 }
 
+.section-note {
+  margin: -0.25rem 0 0.7rem;
+  color: var(--faint);
+  font-size: 0.84rem;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
@@ -587,6 +595,27 @@ h2 {
 
 .card-title {
   font-size: 1.08rem;
+}
+
+.ext-mark {
+  display: inline-flex;
+  margin-left: auto;
+  color: var(--faint);
+  flex: none;
+}
+
+.ext-mark svg {
+  width: 14px;
+  height: 14px;
+}
+
+.nav-name-row .ext-mark {
+  margin-left: 0;
+}
+
+.pill-quiet {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 .card-desc {

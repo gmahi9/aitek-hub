@@ -1,5 +1,6 @@
 export type {
   AppStatus,
+  CatalogKind,
   Category,
   CategoryGroup,
   Density,
@@ -12,7 +13,16 @@ export type {
 } from "./types";
 
 export { CATEGORY_ORDER } from "./types";
-export { appHost, getAppBySlug, groupByCategory, isOpenable } from "./registry";
+export {
+  appHost,
+  catalogKind,
+  getAppBySlug,
+  groupByCategory,
+  isEmbeddable,
+  isOpenable,
+  isResource,
+  opensInNewTab,
+} from "./registry";
 export { filterApps, matchesQuery, rankApps } from "./search";
 export {
   SETTINGS_KEY,

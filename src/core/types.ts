@@ -4,11 +4,14 @@ export const CATEGORY_ORDER = [
   "Careers",
   "Developer",
   "Other",
+  "Resources",
 ] as const;
 
 export type Category = (typeof CATEGORY_ORDER)[number];
 
 export type AppStatus = "live" | "coming-soon";
+
+export type CatalogKind = "app" | "resource";
 
 export interface HubApp {
   name: string;
@@ -18,6 +21,7 @@ export interface HubApp {
   category: Category;
   icon: string;
   status: AppStatus;
+  kind?: CatalogKind;
 }
 
 export interface CategoryGroup {

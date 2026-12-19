@@ -7,7 +7,9 @@ import {
   getAppBySlug,
   groupByCategory,
   hashForApp,
+  isEmbeddable,
   isOpenable,
+  isResource,
   loadSettings,
   parseHash,
   parseSettings,
@@ -15,6 +17,7 @@ import {
   resolveMotion,
   resolveTheme,
   saveSettings,
+  opensInNewTab,
   type KeyValueStore,
 } from "../src/core";
 
@@ -22,7 +25,11 @@ function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
-assert(apps.length === 9, "expected 9 tools");
+const hubApps = apps.filter((app) => !isResource(app));
+const resources = apps.filter((app) => isResource(app));
+assert(hubApps.length === 9, "expected 9 tools");
+assert(resources.length === 10, "expected 10 resources");
+assert(apps.length === 19, "expected 9 tools and 10 resources");
 const slugs = apps.map((app) => app.slug);
 assert(new Set(slugs).size === slugs.length, "slugs must be unique");
 
@@ -31,7 +38,7 @@ assert(
   groups.map((group) => group.category).join(",") === CATEGORY_ORDER.join(","),
   "category order",
 );
-assert(groups.map((group) => group.apps.length).join(",") === "2,1,3,2,1", "group sizes");
+assert(groups.map((group) => group.apps.length).join(",") === "2,1,3,2,1,10", "group sizes");
 
 const toolbox = getAppBySlug(apps, "dev-toolbox");
 assert(
@@ -55,8 +62,46 @@ const clean = getAppBySlug(apps, "clean-paste");
 assert(clean?.status === "coming-soon", "Clean Paste is coming soon");
 assert(clean ? !isOpenable(clean) : false, "Clean Paste does not launch");
 assert(isOpenable(apps[0]), "Office launches");
+assert(isEmbeddable(apps[0]), "Office embeds");
+assert(!opensInNewTab(apps[0]), "Office stays in the hub");
 assert(appHost("https://office.aiteksolutions.net") === "office.aiteksolutions.net", "host");
 assert(appHost("") === "", "empty host");
+
+const requiredResources = [
+  ["developer-roadmap", "https://roadmap.sh"],
+  ["public-apis", "https://github.com/public-apis/public-apis"],
+  ["api-mega-list", "https://github.com/cporter202/API-mega-list"],
+  ["free-for-dev", "https://free-for.dev/"],
+  ["awesome-lists", "https://github.com/sindresorhus/awesome"],
+  ["awesome-selfhosted", "https://github.com/awesome-selfhosted/awesome-selfhosted"],
+  ["build-your-own-x", "https://github.com/codecrafters-io/build-your-own-x"],
+  ["system-design-primer", "https://github.com/donnemartin/system-design-primer"],
+  ["devdocs", "https://devdocs.io"],
+  ["mdn-web-docs", "https://developer.mozilla.org"],
+] as const;
+
+for (const [slug, url] of requiredResources) {
+  const resource = getAppBySlug(apps, slug);
+  assert(resource?.category === "Resources", `${slug} is a resource category`);
+  assert(resource?.url === url, `${slug} url`);
+  assert(resource ? isResource(resource) : false, `${slug} kind`);
+  assert(resource ? isOpenable(resource) : false, `${slug} launches`);
+  assert(resource ? opensInNewTab(resource) : false, `${slug} opens in a new tab`);
+  assert(resource ? !isEmbeddable(resource) : false, `${slug} is not embedded`);
+}
+
+assert(
+  resources.every((resource) => resource.category === "Resources" && opensInNewTab(resource) && !isEmbeddable(resource)),
+  "resources open externally",
+);
+assert(
+  hubApps.every((app) => !opensInNewTab(app)),
+  "hub apps keep iframe launch",
+);
+assert(
+  hubApps.filter((app) => app.status === "live").every((app) => isEmbeddable(app)),
+  "live hub apps stay embeddable",
+);
 
 assert(rankApps(apps, "resume")[0]?.slug === "resume-match", "resume rank");
 assert(rankApps(apps, "career")[0]?.slug === "career-finder", "career rank");
@@ -68,6 +113,17 @@ assert(
   filterApps(apps, "careers").every((app) => app.category === "Careers"),
   "category search",
 );
+assert(filterApps(apps, "resources").length === 10, "resources category search");
+assert(rankApps(apps, "roadmap")[0]?.slug === "developer-roadmap", "roadmap rank");
+assert(rankApps(apps, "mdn")[0]?.slug === "mdn-web-docs", "mdn rank");
+assert(filterApps(apps, "mega")[0]?.slug === "api-mega-list", "api mega list filter");
+assert(filterApps(apps, "selfhosted")[0]?.slug === "awesome-selfhosted", "selfhosted filter");
+assert(filterApps(apps, "resource").length === 10, "resource kind search count");
+assert(
+  filterApps(apps, "resource").every((app) => isResource(app)),
+  "resource kind search",
+);
+assert(parseHash("#/app/developer-roadmap").name === "app", "resource route");
 
 assert(parseHash("#/app/office").name === "app", "app route");
 assert(parseHash("#/app/office").name === "app" && parseHash("#/app/office").slug === "office", "office slug");

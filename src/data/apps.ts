@@ -81,6 +81,16 @@ export const apps: readonly HubApp[] = [
     status: "live",
   },
   {
+    name: "UUID & Key Generator",
+    slug: "uuid-key-generator",
+    url: "https://aitek-uuid-keys.pages.dev",
+    description:
+      "Generate UUIDs (v1–v7, bulk, validator) and secure keys up to 4096 bits — AES, HMAC, RSA, ECDSA, Ed25519, API tokens and passwords. Everything runs locally in your browser.",
+    category: "Developer",
+    icon: "code",
+    status: "live",
+  },
+  {
     name: "AI TEK Immigration Tracker",
     slug: "immigration-tracker",
     url: "https://immitrack.aiteksolutions.net",

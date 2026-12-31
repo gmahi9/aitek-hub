@@ -29,9 +29,9 @@ function assert(condition: unknown, message: string): asserts condition {
 
 const hubApps = apps.filter((app) => !isResource(app));
 const resources = apps.filter((app) => isResource(app));
-assert(hubApps.length === 9, "expected 9 tools");
+assert(hubApps.length === 10, "expected 10 tools");
 assert(resources.length === 27, "expected 27 resources");
-assert(apps.length === 36, "expected 9 tools and 27 resources");
+assert(apps.length === 37, "expected 10 tools and 27 resources");
 const slugs = apps.map((app) => app.slug);
 assert(new Set(slugs).size === slugs.length, "slugs must be unique");
 
@@ -40,7 +40,7 @@ assert(
   groups.map((group) => group.category).join(",") === CATEGORY_ORDER.join(","),
   "category order",
 );
-assert(groups.map((group) => group.apps.length).join(",") === "2,1,3,2,1,27", "group sizes");
+assert(groups.map((group) => group.apps.length).join(",") === "2,1,3,3,1,27", "group sizes");
 const shelves = groupResourcesByShelf(resources);
 assert(
   shelves.map((group) => group.shelf).join(",") === RESOURCE_SHELF_ORDER.join(","),
@@ -82,6 +82,16 @@ assert(
   hubApps.every((app) => app.status === "live"),
   "every hub tool is live",
 );
+
+const uuidKeys = getAppBySlug(apps, "uuid-key-generator");
+assert(
+  uuidKeys?.status === "live" && uuidKeys.url === "https://aitek-uuid-keys.pages.dev",
+  "UUID & Key Generator is live",
+);
+assert(uuidKeys?.category === "Developer", "UUID & Key Generator is a Developer tool");
+assert(uuidKeys ? isOpenable(uuidKeys) : false, "UUID & Key Generator launches");
+assert(uuidKeys ? isEmbeddable(uuidKeys) : false, "UUID & Key Generator embeds");
+assert(uuidKeys ? !opensInNewTab(uuidKeys) : false, "UUID & Key Generator stays in the hub");
 assert(isOpenable(apps[0]), "Office launches");
 assert(isEmbeddable(apps[0]), "Office embeds");
 assert(!opensInNewTab(apps[0]), "Office stays in the hub");
@@ -145,6 +155,8 @@ assert(rankApps(apps, "resume")[0]?.slug === "resume-match", "resume rank");
 assert(rankApps(apps, "career")[0]?.slug === "career-finder", "career rank");
 assert(filterApps(apps, "elementary").length === 1, "elementary filter");
 assert(filterApps(apps, "paste")[0]?.slug === "clean-paste", "paste filter");
+assert(filterApps(apps, "uuid")[0]?.slug === "uuid-key-generator", "uuid filter");
+assert(rankApps(apps, "uuid")[0]?.slug === "uuid-key-generator", "uuid rank");
 assert(filterApps(apps, "no-such-tool").length === 0, "empty filter");
 assert(filterApps(apps, "   ").length === apps.length, "blank query");
 assert(

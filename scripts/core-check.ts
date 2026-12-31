@@ -20,6 +20,12 @@ import {
   saveSettings,
   opensInNewTab,
   RESOURCE_SHELF_ORDER,
+  appsForSlugs,
+  loadLibrary,
+  parseLibrary,
+  recordRecent,
+  saveLibrary,
+  toggleFavorite,
   type KeyValueStore,
 } from "../src/core";
 
@@ -212,3 +218,21 @@ const store: KeyValueStore = {
 saveSettings(store, { theme: "dark", density: "compact", motion: "reduce" });
 const loaded = loadSettings(store);
 assert(loaded.theme === "dark" && loaded.density === "compact" && loaded.motion === "reduce", "roundtrip");
+
+assert(parseLibrary(null).favorites.length === 0, "empty library");
+assert(parseLibrary("{").recent.length === 0, "bad library json");
+assert(parseLibrary(JSON.stringify({ favorites: ["office", "office", 3], recent: ["clean-paste"] })).favorites.join(",") === "office", "unique favorites");
+let library = toggleFavorite({ favorites: [], recent: [] }, "office");
+assert(library.favorites[0] === "office", "pin favorite");
+library = toggleFavorite(library, "office");
+assert(library.favorites.length === 0, "unpin favorite");
+library = recordRecent({ favorites: [], recent: ["office"] }, "clean-paste");
+assert(library.recent.join(",") === "clean-paste,office", "recent moves to front");
+for (let index = 0; index < 10; index += 1) {
+  library = recordRecent(library, `tool-${index}`);
+}
+assert(library.recent.length === 8, "recent stays capped");
+assert(appsForSlugs(apps, ["missing", "office", "uuid-key-generator"]).map((app) => app.slug).join(",") === "office,uuid-key-generator", "library skips unknown slugs");
+saveLibrary(store, { favorites: ["office"], recent: ["clean-paste"] }, "library");
+const loadedLibrary = loadLibrary(store, "library");
+assert(loadedLibrary.favorites[0] === "office" && loadedLibrary.recent[0] === "clean-paste", "library roundtrip");

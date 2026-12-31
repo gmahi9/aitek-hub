@@ -12,11 +12,23 @@ type ToolGridProps = {
   groups: CategoryGroup[];
   query: string;
   total: number;
+  favoriteSlugs: readonly string[];
   onOpen: (app: HubApp) => void;
+  onToggleFavorite: (slug: string) => void;
+  onRemember: (slug: string) => void;
   onClear: () => void;
 };
 
-export function ToolGrid({ groups, query, total, onOpen, onClear }: ToolGridProps) {
+export function ToolGrid({
+  groups,
+  query,
+  total,
+  favoriteSlugs,
+  onOpen,
+  onToggleFavorite,
+  onRemember,
+  onClear,
+}: ToolGridProps) {
   const shown = groups.reduce((count, group) => count + group.apps.length, 0);
   const trimmed = query.trim();
   const liveCount = groups.reduce(
@@ -74,11 +86,24 @@ export function ToolGrid({ groups, query, total, onOpen, onClear }: ToolGridProp
               <span>{group.apps.length}</span>
             </div>
             {group.category === "Resources" ? (
-              <ResourceShelves apps={group.apps} onOpen={onOpen} />
+              <ResourceShelves
+                apps={group.apps}
+                favoriteSlugs={favoriteSlugs}
+                onOpen={onOpen}
+                onToggleFavorite={onToggleFavorite}
+                onRemember={onRemember}
+              />
             ) : (
               <div className="grid">
                 {group.apps.map((app) => (
-                  <ToolCard key={app.slug} app={app} onOpen={onOpen} />
+                  <ToolCard
+                    key={app.slug}
+                    app={app}
+                    favorite={favoriteSlugs.includes(app.slug)}
+                    onOpen={onOpen}
+                    onToggleFavorite={onToggleFavorite}
+                    onRemember={onRemember}
+                  />
                 ))}
               </div>
             )}
@@ -91,10 +116,16 @@ export function ToolGrid({ groups, query, total, onOpen, onClear }: ToolGridProp
 
 function ResourceShelves({
   apps,
+  favoriteSlugs,
   onOpen,
+  onToggleFavorite,
+  onRemember,
 }: {
   apps: HubApp[];
+  favoriteSlugs: readonly string[];
   onOpen: (app: HubApp) => void;
+  onToggleFavorite: (slug: string) => void;
+  onRemember: (slug: string) => void;
 }) {
   const shelves = groupResourcesByShelf(apps);
   return (
@@ -108,7 +139,14 @@ function ResourceShelves({
           </div>
           <div className="grid">
             {shelf.apps.map((app) => (
-              <ToolCard key={app.slug} app={app} onOpen={onOpen} />
+              <ToolCard
+                key={app.slug}
+                app={app}
+                favorite={favoriteSlugs.includes(app.slug)}
+                onOpen={onOpen}
+                onToggleFavorite={onToggleFavorite}
+                onRemember={onRemember}
+              />
             ))}
           </div>
         </div>
@@ -117,7 +155,19 @@ function ResourceShelves({
   );
 }
 
-function ToolCard({ app, onOpen }: { app: HubApp; onOpen: (app: HubApp) => void }) {
+function ToolCard({
+  app,
+  favorite,
+  onOpen,
+  onToggleFavorite,
+  onRemember,
+}: {
+  app: HubApp;
+  favorite: boolean;
+  onOpen: (app: HubApp) => void;
+  onToggleFavorite: (slug: string) => void;
+  onRemember: (slug: string) => void;
+}) {
   const host = appHost(app.url);
   const openable = isOpenable(app);
   const resource = isResource(app);
@@ -151,6 +201,7 @@ function ToolCard({ app, onOpen }: { app: HubApp; onOpen: (app: HubApp) => void 
           href={app.url}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => onRemember(app.slug)}
         >
           {body}
         </a>
@@ -161,14 +212,31 @@ function ToolCard({ app, onOpen }: { app: HubApp; onOpen: (app: HubApp) => void 
       )}
       <footer className="card-foot">
         <span className="host">{host || "Not published yet"}</span>
-        {openable ? (
-          <a className="text-link" href={app.url} target="_blank" rel="noopener noreferrer">
-            {resource ? "Open" : "Open full"}
-            <ExternalGlyph />
-          </a>
-        ) : (
-          <span className="text-quiet">Coming soon</span>
-        )}
+        <span className="card-actions">
+          <button
+            type="button"
+            className="fav-btn"
+            aria-pressed={favorite}
+            aria-label={favorite ? `Remove ${app.name} from favorites` : `Add ${app.name} to favorites`}
+            onClick={() => onToggleFavorite(app.slug)}
+          >
+            <AppIcon name="star" />
+          </button>
+          {openable ? (
+            <a
+              className="text-link"
+              href={app.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => onRemember(app.slug)}
+            >
+              {resource ? "Open" : "Open full"}
+              <ExternalGlyph />
+            </a>
+          ) : (
+            <span className="text-quiet">Coming soon</span>
+          )}
+        </span>
       </footer>
     </article>
   );

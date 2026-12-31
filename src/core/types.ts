@@ -13,6 +13,8 @@ export type AppStatus = "live" | "coming-soon";
 
 export type CatalogKind = "app" | "resource";
 
+export type LaunchMode = "hub" | "tab";
+
 export const RESOURCE_SHELF_ORDER = [
   "Developer & API Lists",
   "Open-Source Alternatives",
@@ -30,6 +32,7 @@ export interface HubApp {
   icon: string;
   status: AppStatus;
   kind?: CatalogKind;
+  launch?: LaunchMode;
   shelf?: ResourceShelf;
 }
 

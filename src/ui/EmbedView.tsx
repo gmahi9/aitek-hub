@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { appHost, isEmbeddable, isOpenable, isResource, type HubApp } from "../core";
+import { appHost, isEmbeddable, isOpenable, opensInNewTab, type HubApp } from "../core";
 import { BackGlyph, ExternalGlyph } from "./icons";
 
 export function EmbedView({ app, onBack }: { app: HubApp | undefined; onBack: () => void }) {
@@ -28,7 +28,7 @@ export function EmbedView({ app, onBack }: { app: HubApp | undefined; onBack: ()
   }
 
   const openable = isOpenable(app);
-  const resource = isResource(app);
+  const newTab = opensInNewTab(app);
   const host = appHost(app.url);
 
   return (
@@ -41,13 +41,13 @@ export function EmbedView({ app, onBack }: { app: HubApp | undefined; onBack: ()
         <p className="eyebrow">
           {app.category}
           {app.status === "coming-soon" ? " · Coming soon" : ""}
-          {resource ? " · External" : ""}
+          {newTab ? " · External" : ""}
         </p>
         <div className="embed-title-row">
           <h1>{app.name}</h1>
           {openable ? (
             <a className="btn-primary" href={app.url} target="_blank" rel="noopener noreferrer">
-              {resource ? "Open" : "Open full"}
+              {newTab ? "Open" : "Open full"}
               <ExternalGlyph />
             </a>
           ) : (
@@ -74,11 +74,11 @@ export function EmbedView({ app, onBack }: { app: HubApp | undefined; onBack: ()
             onLoad={() => setPhase("ready")}
           />
         </div>
-      ) : resource && openable ? (
+      ) : newTab ? (
         <div className="soon-panel">
           <h2>Opens in a new tab</h2>
           <p>
-            {app.name} is an external developer resource. Use Open to visit {host} in a new tab.
+            {app.name} opens in a new tab. Use Open to visit {host}.
           </p>
           <a className="btn-primary" href={app.url} target="_blank" rel="noopener noreferrer">
             Open {app.name}

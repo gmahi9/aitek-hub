@@ -41,12 +41,12 @@ export function isResource(app: HubApp): boolean {
   return catalogKind(app) === "resource";
 }
 
-export function isEmbeddable(app: HubApp): boolean {
-  return isOpenable(app) && !isResource(app);
+export function opensInNewTab(app: HubApp): boolean {
+  return isOpenable(app) && (isResource(app) || app.launch === "tab");
 }
 
-export function opensInNewTab(app: HubApp): boolean {
-  return isResource(app) && isOpenable(app);
+export function isEmbeddable(app: HubApp): boolean {
+  return isOpenable(app) && !opensInNewTab(app);
 }
 
 export function appHost(url: string): string {

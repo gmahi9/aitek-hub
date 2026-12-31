@@ -36,6 +36,16 @@ export const apps: readonly HubApp[] = [
     status: "live",
   },
   {
+    name: "Ask AI TEK",
+    slug: "ask-ai-tek",
+    url: "https://aitek-ask.pages.dev",
+    description:
+      "Ask questions and get answers sourced only from AI TEK articles, with links to each source. Runs in your browser.",
+    category: "Learning",
+    icon: "chat",
+    status: "live",
+  },
+  {
     name: "Career Finder",
     slug: "career-finder",
     url: "https://aitek-career.pages.dev",

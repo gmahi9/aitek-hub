@@ -1,5 +1,5 @@
 import { useEffect, useState, type KeyboardEvent } from "react";
-import { isOpenable, isResource, type HubApp } from "../core";
+import { isOpenable, opensInNewTab, type HubApp } from "../core";
 import { AppIcon, CloseGlyph, ExternalGlyph, SearchGlyph } from "./icons";
 import { useFocusTrap } from "./useFocusTrap";
 
@@ -57,7 +57,7 @@ export function SearchPalette({
     } else if (event.key === "Enter" && selected >= 0) {
       event.preventDefault();
       const app = results[selected];
-      if (isResource(app) || event.metaKey || event.ctrlKey) onOpenExternal(app);
+      if (opensInNewTab(app) || event.metaKey || event.ctrlKey) onOpenExternal(app);
       else onOpen(app);
     }
   }
@@ -100,7 +100,7 @@ export function SearchPalette({
             <li className="palette-empty">No tools match “{query.trim()}”.</li>
           ) : (
             results.map((app, index) => {
-              const resource = isResource(app);
+              const newTab = opensInNewTab(app);
               const hit = (
                 <>
                   <span className="icon-tile" data-status={app.status}>
@@ -110,7 +110,7 @@ export function SearchPalette({
                     <span className="nav-name-row">
                       <span className="nav-name">{app.name}</span>
                       {app.status === "coming-soon" ? <span className="pill">Soon</span> : null}
-                      {resource ? (
+                      {newTab ? (
                         <span className="ext-mark" aria-hidden="true">
                           <ExternalGlyph />
                         </span>
@@ -124,7 +124,7 @@ export function SearchPalette({
               );
               return (
                 <li key={app.slug} className="palette-row" role="presentation" data-active={index === selected ? "true" : "false"}>
-                  {resource && isOpenable(app) ? (
+                  {newTab ? (
                     <a
                       className="palette-hit"
                       id={`palette-opt-${app.slug}`}

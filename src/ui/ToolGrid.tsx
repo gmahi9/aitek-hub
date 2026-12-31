@@ -3,6 +3,7 @@ import {
   groupResourcesByShelf,
   isOpenable,
   isResource,
+  opensInNewTab,
   type CategoryGroup,
   type HubApp,
 } from "../core";
@@ -171,19 +172,20 @@ function ToolCard({
   const host = appHost(app.url);
   const openable = isOpenable(app);
   const resource = isResource(app);
+  const newTab = opensInNewTab(app);
   const body = (
     <>
       <span className="card-kicker">
         <span className="eyebrow">{app.shelf ?? app.category}</span>
         {app.status === "coming-soon" ? <span className="pill">Coming soon</span> : null}
-        {resource ? <span className="pill pill-quiet">External</span> : null}
+        {newTab ? <span className="pill pill-quiet">External</span> : null}
       </span>
       <span className="card-title-row">
         <span className="icon-tile icon-tile-lg" data-status={app.status}>
           <AppIcon name={app.icon} />
         </span>
         <span className="card-title">{app.name}</span>
-        {resource ? (
+        {newTab ? (
           <span className="ext-mark" aria-hidden="true">
             <ExternalGlyph />
           </span>
@@ -195,7 +197,7 @@ function ToolCard({
 
   return (
     <article className="card rise" data-status={app.status} data-kind={resource ? "resource" : "app"}>
-      {resource && openable ? (
+      {newTab ? (
         <a
           className="card-hit"
           href={app.url}
@@ -230,7 +232,7 @@ function ToolCard({
               rel="noopener noreferrer"
               onClick={() => onRemember(app.slug)}
             >
-              {resource ? "Open" : "Open full"}
+              {newTab ? "Open" : "Open full"}
               <ExternalGlyph />
             </a>
           ) : (

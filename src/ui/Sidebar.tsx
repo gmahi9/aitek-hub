@@ -3,8 +3,7 @@ import {
   CATEGORY_ORDER,
   appsForSlugs,
   groupResourcesByShelf,
-  isOpenable,
-  isResource,
+  opensInNewTab,
   matchesQuery,
   type Category,
   type CategoryGroup,
@@ -498,7 +497,7 @@ function NavList({
       {apps.map((app) => {
         const match = matchesQuery(app, query);
         const current = app.slug === activeSlug;
-        const resource = isResource(app);
+        const newTab = opensInNewTab(app);
         const saved = favoriteSlugs.includes(app.slug);
         const item = (
           <>
@@ -511,7 +510,7 @@ function NavList({
                 {app.status === "coming-soon" ? (
                   <span className="pill">Soon</span>
                 ) : null}
-                {resource ? (
+                {newTab ? (
                   <span className="ext-mark" aria-hidden="true">
                     <ExternalGlyph />
                   </span>
@@ -522,7 +521,7 @@ function NavList({
         );
         return (
           <li key={app.slug} className="nav-row">
-            {resource && isOpenable(app) ? (
+            {newTab ? (
               <a
                 className="nav-item"
                 href={app.url}

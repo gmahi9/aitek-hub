@@ -6,7 +6,7 @@ import {
   hashForApp,
   hashForHome,
   isOpenable,
-  isResource,
+  opensInNewTab,
   parseHash,
   rankApps,
   filterApps,
@@ -107,7 +107,7 @@ export function App() {
   const openApp = useCallback((app: HubApp) => {
     setDrawerOpen(false);
     setPaletteOpen(false);
-    if (isResource(app)) {
+    if (opensInNewTab(app)) {
       openExternal(app);
       return;
     }

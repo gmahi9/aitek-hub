@@ -1,6 +1,7 @@
 export type {
   AppStatus,
   CatalogKind,
+  LaunchMode,
   Category,
   CategoryGroup,
   Density,

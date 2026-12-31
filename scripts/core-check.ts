@@ -35,9 +35,9 @@ function assert(condition: unknown, message: string): asserts condition {
 
 const hubApps = apps.filter((app) => !isResource(app));
 const resources = apps.filter((app) => isResource(app));
-assert(hubApps.length === 10, "expected 10 tools");
+assert(hubApps.length === 15, "expected 15 tools");
 assert(resources.length === 27, "expected 27 resources");
-assert(apps.length === 37, "expected 10 tools and 27 resources");
+assert(apps.length === 42, "expected 15 tools and 27 resources");
 const slugs = apps.map((app) => app.slug);
 assert(new Set(slugs).size === slugs.length, "slugs must be unique");
 
@@ -46,7 +46,7 @@ assert(
   groups.map((group) => group.category).join(",") === CATEGORY_ORDER.join(","),
   "category order",
 );
-assert(groups.map((group) => group.apps.length).join(",") === "2,1,3,3,1,27", "group sizes");
+assert(groups.map((group) => group.apps.length).join(",") === "5,2,3,3,2,27", "group sizes");
 const shelves = groupResourcesByShelf(resources);
 assert(
   shelves.map((group) => group.shelf).join(",") === RESOURCE_SHELF_ORDER.join(","),
@@ -98,6 +98,22 @@ assert(uuidKeys?.category === "Developer", "UUID & Key Generator is a Developer 
 assert(uuidKeys ? isOpenable(uuidKeys) : false, "UUID & Key Generator launches");
 assert(uuidKeys ? isEmbeddable(uuidKeys) : false, "UUID & Key Generator embeds");
 assert(uuidKeys ? !opensInNewTab(uuidKeys) : false, "UUID & Key Generator stays in the hub");
+
+const tabTools = [
+  ["contract-builder", "https://aitek-contracts.pages.dev", "Productivity"],
+  ["rate-planner", "https://aitek-rate-planner.pages.dev", "Productivity"],
+  ["pdf-toolkit", "https://aitek-pdf-toolkit.pages.dev", "Productivity"],
+  ["visa-predictor", "https://aitek-visa-predictor.pages.dev", "Other"],
+  ["reading-buddy", "https://aitek-reading-buddy.pages.dev", "Learning"],
+] as const;
+for (const [slug, url, category] of tabTools) {
+  const tool = getAppBySlug(apps, slug);
+  assert(tool?.status === "live" && tool.url === url, `${slug} is live`);
+  assert(tool?.category === category, `${slug} category`);
+  assert(tool ? isOpenable(tool) : false, `${slug} launches`);
+  assert(tool ? opensInNewTab(tool) : false, `${slug} opens in a new tab`);
+  assert(tool ? !isEmbeddable(tool) : false, `${slug} is not embedded`);
+}
 assert(isOpenable(apps[0]), "Office launches");
 assert(isEmbeddable(apps[0]), "Office embeds");
 assert(!opensInNewTab(apps[0]), "Office stays in the hub");
@@ -149,11 +165,11 @@ assert(
   "resources open externally",
 );
 assert(
-  hubApps.every((app) => !opensInNewTab(app)),
+  hubApps.filter((app) => app.launch !== "tab").every((app) => !opensInNewTab(app)),
   "hub apps keep iframe launch",
 );
 assert(
-  hubApps.filter((app) => app.status === "live").every((app) => isEmbeddable(app)),
+  hubApps.filter((app) => app.status === "live" && app.launch !== "tab").every((app) => isEmbeddable(app)),
   "live hub apps stay embeddable",
 );
 

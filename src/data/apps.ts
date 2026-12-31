@@ -27,6 +27,38 @@ export const apps: readonly HubApp[] = [
     status: "live",
   },
   {
+    name: "Offer Letter & Contract Builder",
+    slug: "contract-builder",
+    url: "https://aitek-contracts.pages.dev",
+    description:
+      "Offer letters, C2C/1099 agreements, NDAs and SOWs with clause toggles; PDF/DOCX export.",
+    category: "Productivity",
+    icon: "docs",
+    status: "live",
+    launch: "tab",
+  },
+  {
+    name: "Rate & Margin Planner",
+    slug: "rate-planner",
+    url: "https://aitek-rate-planner.pages.dev",
+    description: "Bill rate to pay, burden and margin for W-2, C2C and 1099.",
+    category: "Productivity",
+    icon: "sheets",
+    status: "live",
+    launch: "tab",
+  },
+  {
+    name: "PDF Toolkit",
+    slug: "pdf-toolkit",
+    url: "https://aitek-pdf-toolkit.pages.dev",
+    description:
+      "Merge, split, reorder/rotate, sign, redact, compress, images to PDF, page numbers and watermark; files never leave the browser.",
+    category: "Productivity",
+    icon: "layers",
+    status: "live",
+    launch: "tab",
+  },
+  {
     name: "Sunny Steps",
     slug: "sunny-steps",
     url: "https://aitek-elementary.pages.dev",
@@ -34,6 +66,17 @@ export const apps: readonly HubApp[] = [
     category: "Learning",
     icon: "steps",
     status: "live",
+  },
+  {
+    name: "Reading Buddy",
+    slug: "reading-buddy",
+    url: "https://aitek-reading-buddy.pages.dev",
+    description:
+      "K-5 reading passages with read-aloud, tap-a-word definitions and comprehension quizzes.",
+    category: "Learning",
+    icon: "learn",
+    status: "live",
+    launch: "tab",
   },
   {
     name: "Career Finder",
@@ -99,6 +142,16 @@ export const apps: readonly HubApp[] = [
     category: "Other",
     icon: "compass",
     status: "live",
+  },
+  {
+    name: "Visa Date Predictor",
+    slug: "visa-predictor",
+    url: "https://aitek-visa-predictor.pages.dev",
+    description: "Estimate when a priority date becomes current from bulletin history.",
+    category: "Other",
+    icon: "calendar",
+    status: "live",
+    launch: "tab",
   },
   {
     name: "Developer Roadmap",

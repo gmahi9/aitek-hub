@@ -26,7 +26,8 @@
   --shadow-lift: 0 16px 40px rgba(16, 48, 96, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   --btn-bg: #1347b8;
   --btn-ink: #ffffff;
-  --sidebar: 312px;
+  --sidebar: 368px;
+  --rail: 88px;
   --card-min: 250px;
   --card-pad: 1rem 1.05rem 0.85rem;
   --row-pad: 0.48rem 0.5rem;
@@ -104,7 +105,8 @@ html[data-theme="light"] {
 }
 
 html[data-density="compact"] {
-  --sidebar: 280px;
+  --sidebar: 340px;
+  --rail: 80px;
   --card-min: 220px;
   --card-pad: 0.72rem 0.8rem 0.62rem;
   --row-pad: 0.32rem 0.42rem;

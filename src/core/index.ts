@@ -38,3 +38,16 @@ export {
   serializeSettings,
 } from "./settings";
 export { hashForApp, hashForHome, parseHash } from "./route";
+export {
+  LIBRARY_KEY,
+  RECENT_LIMIT,
+  appsForSlugs,
+  emptyLibrary,
+  loadLibrary,
+  parseLibrary,
+  recordRecent,
+  saveLibrary,
+  serializeLibrary,
+  toggleFavorite,
+  type HubLibrary,
+} from "./library";

@@ -13,6 +13,7 @@ import {
   type HubApp,
   type HubRoute,
 } from "./core";
+import { useHubLibrary } from "./ui/useHubLibrary";
 import { useHubSettings } from "./ui/useHubSettings";
 import { Sidebar } from "./ui/Sidebar";
 import { ToolGrid } from "./ui/ToolGrid";
@@ -23,6 +24,7 @@ import { CloseGlyph, GearGlyph, MenuGlyph, SearchGlyph } from "./ui/icons";
 
 export function App() {
   const { settings, update } = useHubSettings();
+  const { library, favorite, remember } = useHubLibrary();
   const [query, setQuery] = useState("");
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -96,10 +98,11 @@ export function App() {
 
   const openExternal = useCallback((app: HubApp) => {
     if (!isOpenable(app)) return;
+    remember(app.slug);
     window.open(app.url, "_blank", "noopener,noreferrer");
     setPaletteOpen(false);
     setDrawerOpen(false);
-  }, []);
+  }, [remember]);
 
   const openApp = useCallback((app: HubApp) => {
     setDrawerOpen(false);
@@ -108,10 +111,11 @@ export function App() {
       openExternal(app);
       return;
     }
+    remember(app.slug);
     const next = hashForApp(app.slug);
     if (window.location.hash === next) setRoute({ name: "app", slug: app.slug });
     else window.location.hash = next;
-  }, [openExternal]);
+  }, [openExternal, remember]);
 
   return (
     <div className="shell">
@@ -126,12 +130,20 @@ export function App() {
       />
       <Sidebar
         groups={catalog}
+        catalog={apps}
+        library={library}
         query={query}
         activeSlug={route.name === "app" ? route.slug : undefined}
         mobileOpen={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         onOpenApp={openApp}
+        onRemember={remember}
         onHome={goHome}
+        onSearch={() => {
+          setSettingsOpen(false);
+          setPaletteOpen(true);
+        }}
+        onToggleFavorite={favorite}
       />
       <div className="main">
         <header className="topbar">
@@ -201,7 +213,10 @@ export function App() {
               groups={groups}
               query={query}
               total={apps.length}
+              favoriteSlugs={library.favorites}
               onOpen={openApp}
+              onToggleFavorite={favorite}
+              onRemember={remember}
               onClear={() => setQuery("")}
             />
           ) : (

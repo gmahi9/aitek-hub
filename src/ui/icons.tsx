@@ -104,6 +104,12 @@ const paths: Record<string, ReactNode> = {
       <path d="M7 10.8V19h10v-8.2" />
     </>
   ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="7.25" />
+      <path d="M12 8.2V12l2.6 1.8" />
+    </>
+  ),
   build: (
     <>
       <path d="M14.2 6.2a3.4 3.4 0 0 0-4.7 4.7L5 15.4 8.6 19l4.5-4.5a3.4 3.4 0 0 0 4.7-4.7l-2.2 2.2-2.4-2.4z" />

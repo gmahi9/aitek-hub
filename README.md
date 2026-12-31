@@ -1,6 +1,6 @@
 # AI TEK Hub
 
-A public shelf for AI TEK SOLUTIONS apps. Pick a tool from the sidebar or the All tools grid, open it in the page, or launch the full app in a new tab.
+A public shelf for AI TEK SOLUTIONS apps. Pick a category from the rail, open a tool in the page, or launch the full app in a new tab. Favorites and recently used items stay pinned in the library panel.
 
 ## Run locally
 
@@ -52,11 +52,11 @@ Embedded frames are allowed for `https://*.pages.dev` and `https://*.aiteksoluti
 
 ## Shared core
 
-`src/core` has no React or DOM calls. Search, grouping, hash routing, and settings parse/serialize live there so a Manifest V3 extension can import the same module. Pass any `KeyValueStore` into `loadSettings` and `saveSettings`. The page stores settings under `aitek-hub-settings` in `localStorage` through `public/boot.js` (first paint) and the settings panel (later changes).
+`src/core` has no React or DOM calls. Search, grouping, hash routing, settings, and the favorites/recent library parse/serialize live there so a Manifest V3 extension can import the same module. Pass any `KeyValueStore` into `loadSettings`, `saveSettings`, `loadLibrary`, and `saveLibrary`. The page stores settings under `aitek-hub-settings` and the library under `aitek-hub-library` in `localStorage`. `public/boot.js` applies theme, density, and motion before first paint.
 
 ## Layout
 
 - `src/data/apps.ts` — the catalog of AI TEK apps and curated resources
 - `src/core` — registry, search, settings, routes
-- `src/ui` — sidebar, grid, search, settings, embed view
+- `src/ui` — category rail, library panel, grid, search, settings, embed view
 - `public/` — favicon, social image, 404 page, early theme script, Pages headers

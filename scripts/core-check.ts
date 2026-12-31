@@ -71,8 +71,17 @@ assert(
 );
 
 const clean = getAppBySlug(apps, "clean-paste");
-assert(clean?.status === "coming-soon", "Clean Paste is coming soon");
-assert(clean ? !isOpenable(clean) : false, "Clean Paste does not launch");
+assert(
+  clean?.status === "live" && clean.url === "https://aitek-clean-paste.pages.dev",
+  "Clean Paste is live",
+);
+assert(clean ? isOpenable(clean) : false, "Clean Paste launches");
+assert(clean ? isEmbeddable(clean) : false, "Clean Paste embeds");
+assert(clean ? !opensInNewTab(clean) : false, "Clean Paste stays in the hub");
+assert(
+  hubApps.every((app) => app.status === "live"),
+  "every hub tool is live",
+);
 assert(isOpenable(apps[0]), "Office launches");
 assert(isEmbeddable(apps[0]), "Office embeds");
 assert(!opensInNewTab(apps[0]), "Office stays in the hub");

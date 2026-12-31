@@ -19,11 +19,12 @@ export const apps: readonly HubApp[] = [
   {
     name: "Clean Paste",
     slug: "clean-paste",
-    url: "",
-    description: "Paste text without hidden formatting.",
+    url: "https://aitek-clean-paste.pages.dev",
+    description:
+      "Paste messy rich text and get clean plain text or Markdown — fixes smart quotes, hidden characters, line breaks and case. Runs entirely in your browser.",
     category: "Productivity",
     icon: "clipboard",
-    status: "coming-soon",
+    status: "live",
   },
   {
     name: "Sunny Steps",
